@@ -1,0 +1,24 @@
+{
+  "name": "muara-pie",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "lint": "npm run lint -w apps/web",
+    "db:push": "supabase db push",
+    "db:types": "supabase gen types typescript --linked --schema public > apps/web/src/types/database.ts",
+    "smoke:fase0": "node --env-file=apps/web/.env.local scripts/fase0-smoke.mjs"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "supabase": "^3.4.0",
+    "tsx": "^4.23.15"
+  }
+}
