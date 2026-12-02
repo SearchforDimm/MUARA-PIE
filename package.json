@@ -12,9 +12,10 @@
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
     "lint": "npm run lint -w apps/web",
-    "db:push": "supabase db push",
+    "db:push": "supabase db push --remote --include-seed",
     "db:types": "supabase gen types typescript --linked --schema public > apps/web/src/types/database.ts",
-    "smoke:fase0": "node --env-file=apps/web/.env.local scripts/fase0-smoke.mjs"
+    "smoke:fase0": "node --env-file=apps/web/.env.local scripts/fase0-smoke.mjs",
+    "seed:admin": "node --env-file=apps/web/.env.local --import tsx scripts/seed-admin.ts"
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.120.0",
