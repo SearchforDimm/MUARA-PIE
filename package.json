@@ -19,7 +19,8 @@
     "test": "npm run test -w packages/physics",
     "data:build": "node --import tsx scripts/build-data.ts",
     "seed:pasut": "node --env-file=apps/web/.env.local --import tsx scripts/seed-pasut.ts",
-    "typecheck": "npm run typecheck -w packages/physics && tsc --noEmit -p apps/web"
+    "typecheck": "npm run typecheck -w packages/physics && tsc --noEmit -p apps/web",
+    "seed:demo": "node --env-file=apps/web/.env.local --import tsx scripts/seed-demo.ts"
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.120.0",

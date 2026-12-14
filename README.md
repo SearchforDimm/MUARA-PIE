@@ -6,6 +6,10 @@ MUARA menghitung seberapa ganas ombak di celah tempat perahu keluar-masuk. Bahan
 
 Aplikasi ini dibuat untuk lomba Web Application TECHCOMFEST 2027.
 
+# PASSWORD DB
+
+LoMtZjvxRt233k3X
+
 <p>
   <img src="docs/screenshot/kondisi.webp" width="240" alt="Halaman Kondisi: status plawangan sekarang dan garis waktu 72 jam">
   <img src="docs/screenshot/rincian-jam.webp" width="240" alt="Rincian jam: hasil 16 skenario dan penjelasan dari angka mesin">
@@ -33,15 +37,31 @@ MUARA membawa ramalan gelombang laut lepas ke mulut muara dengan fisika gelomban
 
 ## Siapa yang memakai
 
-| Peran | Yang bisa dilakukan | Cara masuk |
-|---|---|---|
-| Publik | Melihat kondisi plawangan, rincian jam, peta, dan bukti | Tanpa login |
-| Nelayan / nakhoda | Mencatat rencana melaut, menekan "Saya sudah pulang", menyimpan data perahu | Nomor HP + PIN, diundang ketua |
+| Peran                | Yang bisa dilakukan                                                                                                                         | Cara masuk                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Publik               | Melihat kondisi plawangan, rincian jam, peta, dan bukti                                                                                     | Tanpa login                    |
+| Nelayan / nakhoda    | Mencatat rencana melaut, menekan "Saya sudah pulang", menyimpan data perahu                                                                 | Nomor HP + PIN, diundang ketua |
 | Ketua kelompok (KUB) | Melihat papan laut, mendapat peringatan terlambat pulang, mencatat keberangkatan atas nama anggota, menghubungi Pos SAR, mengundang anggota | Nomor HP + PIN, diundang admin |
-| Mitra SAR | Melihat daftar perahu yang terlambat pulang, tanpa bisa mengubah apa pun | Nomor HP + PIN, diundang admin |
-| Admin tim | Memantau kesehatan data, memasukkan peringatan BMKG, mengubah skenario (berversi, wajib alasan), membuat kelompok, membaca audit log | Email + password + 2FA |
+| Mitra SAR            | Melihat daftar perahu yang terlambat pulang, tanpa bisa mengubah apa pun                                                                    | Nomor HP + PIN, diundang admin |
+| Admin tim            | Memantau kesehatan data, memasukkan peringatan BMKG, mengubah skenario (berversi, wajib alasan), membuat kelompok, membaca audit log        | Email + password + 2FA         |
 
 Pembagian kewenangan ini dijalankan oleh database lewat Row Level Security. Admin tidak bisa mengubah angka keluaran mesin atau membaca catatan melaut nelayan, dan ketua hanya bisa melihat kelompoknya sendiri.
+
+## Akun demo
+
+Aplikasi: https://muarapie.vercel.app. Semua akun nelayan, ketua, dan SAR memakai PIN `582014`. Nomor HP berawalan 0800 sengaja dipakai supaya tidak tersambung ke nomor sungguhan.
+
+| Peran | Masuk di | Login | Yang bisa dicoba |
+|---|---|---|---|
+| Nelayan | `/akun` | HP `0800 0000 001`, PIN `582014` | Pak Darman, perahu Sumber Rejeki. Catat rencana melaut, tekan "Saya sudah pulang" |
+| Nelayan | `/akun` | HP `0800 0000 002`, PIN `582014` | Pak Sholeh, perahu Barokah. Catat rencana dengan perkiraan pulang yang sudah lewat untuk memicu peringatan terlambat |
+| Ketua kelompok | `/akun` | HP `0800 0000 011`, PIN `582014` | Mas Rizal, KUB Demo Puger Kulon. Papan laut, catat keberangkatan anggota, undang anggota |
+| Mitra SAR | `/akun` | HP `0800 0000 021`, PIN `582014` | Daftar perahu yang terlambat pulang |
+| Admin | `/admin/masuk` | `admin.demo@muarapie.vercel.app`, password `MuaraDemo-2027!` | Peringatan BMKG, skenario berversi, kelompok, audit log |
+
+Admin wajib memakai 2FA. Tambahkan akun baru di Google Authenticator dengan pilihan "Masukkan kunci penyiapan", lalu isi kode rahasia `CD3TGFM6XG4YE65J6BQCXJ3M22JF3STV` <!-- totp-admin-demo --> (jenis: berbasis waktu). Kode 6 angka dari aplikasi itu dipakai di langkah kedua login admin.
+
+Akun-akun ini dibuat dengan `npm run seed:demo` dan hanya berisi data contoh. Selesai penjurian, ganti password admin dan PIN demo, atau nonaktifkan akunnya.
 
 <p>
   <img src="docs/screenshot/melaut.webp" width="240" alt="Nelayan: sedang di laut, tombol Saya sudah pulang">
@@ -144,7 +164,8 @@ Tanpa `apps/web/.env.local`, halaman Kondisi, Peta, dan Bukti sudah bisa dipakai
 5. Jalankan `supabase/tests/fase1_verifikasi.sql` di SQL Editor untuk menguji RLS.
 6. Deploy `apps/web` ke Vercel dengan env yang sama, dan isi `NEXT_PUBLIC_SITE_URL` dengan URL produksi.
 7. Di GitHub Secrets, isi `MUARA_SITE_URL` dan `MUARA_CRON_SECRET` supaya ramalan tersinkron tiap jam.
-8. Masuk admin di `/admin/masuk`, daftarkan 2FA, buat kelompok, lalu undang ketua. Setelah itu ketua mengundang nelayan dari `/kelompok`.
+8. Jalankan `npm run seed:demo` untuk membuat akun demo setiap peran (lihat bagian "Akun demo"). Script ini juga mendaftarkan 2FA admin demo dan menulis kode rahasianya ke README ini.
+9. Untuk akun sungguhan, masuk admin di `/admin/masuk`, daftarkan 2FA, buat kelompok, lalu undang ketua. Setelah itu ketua mengundang nelayan dari `/kelompok`.
 
 Untuk menghitung ulang semua data turunan (klimatologi, backtest, validasi satelit) dari folder `dataset/`, jalankan `npm run data:build`. Perintah ini memakai mesin yang sama dengan aplikasi.
 
