@@ -1,26 +1,171 @@
 @import "tailwindcss";
 
+/*
+ * MUARA design tokens
+ * Warna diambil dari cat lambung jukung Puger: biru tua lambung, kuning sinyal,
+ * putih cat baru. Skala bahaya 1–5 berurutan dari terang ke gelap (lolos uji CVD),
+ * dan SELALU disertai label kata, tidak pernah warna saja.
+ */
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+
+  --color-lambung: #0e2a47;      /* biru tua lambung: teks utama, panel strip */
+  --color-lambung-2: #1c4166;
+  --color-lambung-3: #3e6286;
+  --color-kertas: #f4f6f5;       /* latar */
+  --color-putih: #ffffff;
+  --color-garis: #d3dbdf;
+  --color-redup: #4f5f6d;        /* teks sekunder, 6.4:1 di atas kertas */
+  --color-sinyal: #f2c230;       /* kuning sinyal: fokus & banner BMKG */
+  --color-sinyal-muda: #fdf3cf;
+
+  --color-t1: #a8dccb;           /* lebih tenang */
+  --color-t2: #f2c94c;           /* sedang */
+  --color-t3: #e8862c;           /* lebih berbahaya */
+  --color-t4: #c63d22;           /* sangat berbahaya */
+  --color-t5: #6e1f3a;           /* paling berbahaya */
+
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-kertas);
+  color: var(--color-lambung);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.005em;
+}
+
+/* fokus keyboard yang selalu terlihat */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-sinyal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* warna tingkat sebagai kelas utilitas data-tingkat */
+[data-tingkat="1"] { --tk: var(--color-t1); --tk-teks: var(--color-lambung); }
+[data-tingkat="2"] { --tk: var(--color-t2); --tk-teks: var(--color-lambung); }
+[data-tingkat="3"] { --tk: var(--color-t3); --tk-teks: var(--color-lambung); }
+[data-tingkat="4"] { --tk: var(--color-t4); --tk-teks: #ffffff; }
+[data-tingkat="5"] { --tk: var(--color-t5); --tk-teks: #ffffff; }
+
+.bg-tk { background: var(--tk); color: var(--tk-teks); }
+.fill-tk { fill: var(--tk); }
+
+/* formulir */
+.isian {
+  width: 100%;
+  min-height: 3rem;
+  border: 2px solid var(--color-garis);
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  font-size: 1.0625rem;
+}
+.isian:focus {
+  border-color: var(--color-lambung);
+  outline: none;
+}
+.label-isian {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 700;
+  background: var(--color-lambung);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tombol:hover { background: var(--color-lambung-2); }
+.tombol:disabled { opacity: 0.55; cursor: not-allowed; }
+.tombol-kedua {
+  background: #fff;
+  color: var(--color-lambung);
+  border: 2px solid var(--color-lambung);
+}
+.tombol-kedua:hover { background: var(--color-kertas); }
+.tombol-bahaya { background: var(--color-t4); }
+.tombol-sinyal { background: var(--color-sinyal); color: var(--color-lambung); }
+.tombol-sinyal:hover { background: #fff; }
+.tombol-putih { background: #fff; color: var(--color-lambung); }
+.tombol-putih:hover { background: var(--color-kertas); }
+.tombol-garis-putih { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.85); }
+.tombol-garis-putih:hover { background: rgba(255,255,255,.12); }
+.tombol-besar { min-height: 3.5rem; padding-inline: 1.75rem; font-size: 1.15rem; }
+.tombol-kecil { min-height: 2.75rem; padding-inline: 1rem; }
+.tombol-bahaya:hover { background: #a8321b; }
+
+.tautan {
+  color: var(--color-lambung);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+.tautan:hover { text-decoration-thickness: 3px; }
+
+/* garis papan: pemisah antar bagian yang mengingatkan pada papan lambung */
+.papan {
+  border-top: 3px solid var(--color-lambung);
+}
+
+/* tabel data */
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+}
+.tabel th {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.55rem 0.6rem;
+  border-bottom: 2px solid var(--color-lambung);
+  white-space: nowrap;
+}
+.tabel td {
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--color-garis);
+  vertical-align: top;
+}
+
+
+.maplibregl-ctrl-attrib {
+  font-size: 11px;
 }
