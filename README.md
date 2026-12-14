@@ -6,9 +6,6 @@ MUARA menghitung seberapa ganas ombak di celah tempat perahu keluar-masuk. Bahan
 
 Aplikasi ini dibuat untuk lomba Web Application TECHCOMFEST 2027.
 
-# PASSWORD DB
-
-LoMtZjvxRt233k3X
 
 <p>
   <img src="docs/screenshot/kondisi.webp" width="240" alt="Halaman Kondisi: status plawangan sekarang dan garis waktu 72 jam">
